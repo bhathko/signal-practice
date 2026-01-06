@@ -1,0 +1,15 @@
+<form [formGroup]="form">
+  <mat-card class="control-bar">
+    <mat-form-field>
+      <mat-label>Interval</mat-label>
+      <mat-select formControlName="interval" placeholder="Select Interval">
+        @for (option of intervalOptions; track option.value) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-button type="button" (click)="goBack()">Go Back</button>
+  </mat-card>
+</form>
+
+<div #chartBody></div>

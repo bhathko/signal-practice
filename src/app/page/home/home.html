@@ -1,0 +1,36 @@
+<mat-card class="mx-2 p-2">
+  <div class="filter-bar">
+    <mat-form-field>
+      <mat-label>Symbol</mat-label>
+      <input
+        matInput
+        (input)="onSymbolTextChange($any($event.target.value))"
+        placeholder="Enter symbol"
+      />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Symbol Status</mat-label>
+      <mat-select (selectionChange)="onSymbolStatusChange($event.value)">
+        @for (option of SYMBOL_STATUS_OPTION; track option.label) {
+        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-card>
+<div class="card-layout">
+  @for (item of viewData(); track $index) {
+  <app-symbol-card (click)="onSymbolClick(item)" [symbol]="item"></app-symbol-card>
+  }
+</div>
+
+<mat-paginator
+  [length]="filteredSymbols().length"
+  [pageIndex]="pageConfig().pageIndex"
+  [pageSize]="pageConfig().pageSize"
+  [pageSizeOptions]="[5, 10, 25, 100]"
+  aria-label="Select page"
+  (page)="onPageChange($event)"
+>
+</mat-paginator>
