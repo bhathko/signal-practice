@@ -1,8 +1,25 @@
-<div class="card" [class.disable]="isDisabled()">
+<!--
+  TODO 3-3: 在 Template 中使用 Signal
+
+  1. 使用 [class.disable]="isDisabled()" 綁定 computed Signal
+  2. 使用 {{ symbol().symbol }} 讀取 input Signal 的屬性
+  3. 使用 {{ symbol().price }} 顯示價格
+
+  完成後的結構：
+  <div class="card" [class.disable]="isDisabled()">
+    <div class="font-tiny label">
+      {{ symbol().symbol }}
+    </div>
+    <div class="text-center font-medium bold price">
+      {{ symbol().price }}
+    </div>
+  </div>
+-->
+<div class="card">
   <div class="font-tiny label">
-    {{ symbol().symbol }}
+    TODO: 顯示 symbol 名稱
   </div>
   <div class="text-center font-medium bold price">
-    {{ symbol().price }}
+    TODO: 顯示 price
   </div>
 </div>
