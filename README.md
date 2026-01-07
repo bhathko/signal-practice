@@ -19,13 +19,13 @@ cd proxy-server && node index.js
 
 ## 🎯 學習路徑總覽
 
-| Level | 主題 | 檔案 | 學習重點 |
-|-------|------|------|----------|
-| 1 | Signal 基礎 | `layout.service.ts` | `signal()`, `.set()`, `.asReadonly()` |
-| 2 | Component Signal | `app.ts`, `app.html` | `inject()`, `effect()`, Template 語法 |
-| 3 | Input & Computed | `symbol-card.ts`, `symbol-card.html` | `input()`, `computed()` |
-| 4 | toSignal & Computed Chain | `home.ts`, `home.html` | `toSignal()`, 多層 `computed()`, spinner |
-| 5 | RxJS 互轉 & model | `home.ts`, `home.html` | `toObservable()`, `model()` 雙向綁定 |
+| Level | 主題                      | 檔案                                 | 學習重點                                 |
+| ----- | ------------------------- | ------------------------------------ | ---------------------------------------- |
+| 1     | Signal 基礎               | `layout.service.ts`                  | `signal()`, `.set()`, `.asReadonly()`    |
+| 2     | Component Signal          | `app.ts`, `app.html`                 | `inject()`, `effect()`, Template 語法    |
+| 3     | Input & Computed          | `symbol-card.ts`, `symbol-card.html` | `input()`, `computed()`                  |
+| 4     | toSignal & Computed Chain | `home.ts`, `home.html`               | `toSignal()`, 多層 `computed()`, spinner |
+| 5     | RxJS 互轉 & model         | `home.ts`, `home.html`               | `toObservable()`, `model()` 雙向綁定     |
 
 ---
 
@@ -34,17 +34,20 @@ cd proxy-server && node index.js
 **檔案：** `src/app/core/services/layout/layout.service.ts`
 
 ### 學習目標
+
 - 使用 `signal()` 建立響應式狀態
 - 使用 `.asReadonly()` 封裝 Signal，防止外部直接修改
 - 使用 `.set()` 方法更新 Signal 值
 
 ### 任務清單
+
 - [ ] **TODO 1-1:** 建立私有 `_spinner` Signal，初始值為 `false`
 - [ ] **TODO 1-2:** 建立公開的 `spinner` readonly Signal
 - [ ] **TODO 1-3:** 實作 `showSpinner()` 方法，將 spinner 設為 `true`
 - [ ] **TODO 1-4:** 實作 `hideSpinner()` 方法，將 spinner 設為 `false`
 
 ### 關鍵概念
+
 ```typescript
 // 建立 Signal
 private _spinner = signal<boolean>(false);
@@ -63,12 +66,14 @@ this._spinner.set(true);
 **檔案：** `src/app/app.ts`, `src/app/app.html`
 
 ### 學習目標
+
 - 在 Component 中建立 `signal()` 儲存本地狀態
 - 使用 `inject()` 注入 Service 並取得其 Signal
 - 使用 `effect()` 監聽 Signal 變化並執行副作用
 - 在 Template 中使用 `signal()` 語法讀取值
 
 ### 任務清單
+
 - [ ] **TODO 2-1:** 建立 `title` Signal 儲存頁面標題
 - [ ] **TODO 2-2:** 注入 `LayoutService`
 - [ ] **TODO 2-3:** 取得 Service 的 `spinner` Signal
@@ -77,6 +82,7 @@ this._spinner.set(true);
 - [ ] **TODO 2-6:** 使用 `@if (spinner())` 條件渲染 spinner
 
 ### 關鍵概念
+
 ```typescript
 // Component 中的 Signal
 protected readonly title = signal('Crypto Dashboard');
@@ -97,7 +103,7 @@ effect(() => {
 
 <!-- 條件渲染 -->
 @if (spinner()) {
-  <mat-spinner></mat-spinner>
+<mat-spinner></mat-spinner>
 }
 ```
 
@@ -108,15 +114,18 @@ effect(() => {
 **檔案：** `src/app/component/symbol-card/symbol-card.ts`, `symbol-card.html`
 
 ### 學習目標
+
 - 使用 `input()` 取代傳統 `@Input()` 裝飾器
 - 使用 `computed()` 建立派生狀態（根據其他 Signal 計算而來的值）
 
 ### 任務清單
+
 - [ ] **TODO 3-1:** 使用 `input()` 建立 Symbol 輸入 Signal
 - [ ] **TODO 3-2:** 使用 `computed()` 建立 `isDisabled` 派生狀態
 - [ ] **TODO 3-3:** 在 Template 中使用 `[class.disable]="isDisabled()"` 和 `{{ symbol().symbol }}`
 
 ### 關鍵概念
+
 ```typescript
 // Signal-based Input (Angular 17+)
 symbol = input<SymbolCardView>({ symbol: 'BTC', status: 'BREAK', price: 0 });
@@ -139,6 +148,7 @@ isDisabled = computed(() => this.symbol().status !== SYMBOL_STATUS.TRADING);
 **檔案：** `src/app/page/home/home.ts`, `home.html`
 
 ### 學習目標
+
 - 使用 `signal()` 建立多個輸入狀態
 - 使用 `toSignal()` 將 Observable 轉換為 Signal
 - 使用 `computed()` 建立多層資料處理 pipeline
@@ -146,6 +156,7 @@ isDisabled = computed(() => this.symbol().status !== SYMBOL_STATUS.TRADING);
 - 實作 spinner 顯示與隱藏
 
 ### 資料流架構
+
 ```
 symbolText + symbolStatus + pageConfig (輸入 Signals)
                    ↓
@@ -159,6 +170,7 @@ symbolText + symbolStatus + pageConfig (輸入 Signals)
 ```
 
 ### 任務清單
+
 - [ ] **TODO 4-1:** 建立 `symbolStatus` Signal
 - [ ] **TODO 4-2:** 建立 `pageConfig` Signal
 - [ ] **TODO 4-3:** 使用 `toSignal()` 轉換 API Observable
@@ -171,6 +183,7 @@ symbolText + symbolStatus + pageConfig (輸入 Signals)
 - [ ] **TODO 4-10:** 綁定 `mat-paginator` 的 Signal 屬性
 
 ### 關鍵概念
+
 ```typescript
 // toSignal - Observable 轉 Signal
 private rawData = toSignal(this.api.getData(), { initialValue: null });
@@ -194,17 +207,20 @@ this.pageConfig.update(c => ({ ...c, pageIndex: 0 })); // 部分更新
 **檔案：** `src/app/page/home/home.ts`, `home.html`
 
 ### 學習目標
+
 - 使用 `toObservable()` 將 Signal 轉換為 Observable
 - 結合 `toSignal` + `toObservable` 處理非同步資料流
 - 使用 `model()` 實現雙向綁定
 - 理解 `switchMap` 如何處理 Race Condition
 
 ### 任務清單
+
 - [ ] **TODO 5-1:** 使用 `model()` 建立雙向綁定的搜尋文字
 - [ ] **TODO 5-2:** 結合 `toObservable` + `toSignal` 建立 `viewData`
 - [ ] **TODO 5-3:** 在 Template 使用 `[(ngModel)]` 綁定 `model()`
 
 ### 關鍵概念
+
 ```typescript
 // model() - 雙向綁定 Signal (Angular 17.1+)
 symbolText = model<string>('');
@@ -213,9 +229,9 @@ symbolText = model<string>('');
 viewData = toSignal(
   toObservable(this.paginatedSymbols).pipe(
     tap(() => this.layoutService.showSpinner()),
-    switchMap(slice => this.api.getPrices(slice).pipe(
-      tap(() => this.layoutService.hideSpinner())
-    ))
+    switchMap((slice) =>
+      this.api.getPrices(slice).pipe(tap(() => this.layoutService.hideSpinner()))
+    )
   ),
   { initialValue: [] }
 );
@@ -231,6 +247,7 @@ viewData = toSignal(
 ## 📚 附錄：RxJS 傳統寫法對照
 
 查看 `src/app/page/crpyto-detail/crpyto-detail.ts` 了解傳統 RxJS 寫法：
+
 - `takeUntilDestroyed()` 管理訂閱生命週期
 - `FormGroup` + `valueChanges` Observable
 - 手動 `.subscribe()` 處理資料
@@ -245,6 +262,7 @@ viewData = toSignal(
 - **`solution`** - 完整解答版本
 
 如需參考解答：
+
 ```bash
 git checkout solution
 ```
@@ -260,6 +278,6 @@ git checkout solution
 ✅ 使用 `input()` 取代 `@Input()`  
 ✅ 使用 `model()` 實現雙向綁定  
 ✅ 使用 `toSignal()` / `toObservable()` 與 RxJS 互轉  
-✅ 建立多層 Computed Chain 資料流架構  
+✅ 建立多層 Computed Chain 資料流架構
 
 Happy Coding! 🚀

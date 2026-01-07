@@ -1,22 +1,9 @@
 <div class="container">
   <div class="header">
-    <!--
-      TODO 2-5: 在 Template 中讀取 title Signal
-      提示：Signal 需要加上 () 來取得值，例如 {{ title() }}
-    -->
-    <h1>{{ "TODO: 顯示 title Signal" }}</h1>
+    <!-- TODO 2-5: 顯示 title Signal 的值 -->
+    <h1>{{ 'TODO: 顯示 title' }}</h1>
   </div>
   <router-outlet></router-outlet>
 
-  <!--
-    TODO 2-6: 使用 @if 條件渲染 spinner
-    當 spinner() 為 true 時顯示 loading spinner
-
-    提示：
-    @if (spinner()) {
-      <div class="spinner-layout">
-        <mat-spinner></mat-spinner>
-      </div>
-    }
-  -->
+  <!-- TODO 2-6: 當 spinner 為 true 時，顯示 mat-spinner（使用 @if 和 .spinner-layout 樣式）-->
 </div>

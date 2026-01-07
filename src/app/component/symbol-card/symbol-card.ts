@@ -31,14 +31,9 @@ export class SymbolCard {
 
   STATUS = SYMBOL_STATUS;
 
-  // TODO 3-1: 使用 input() 建立輸入 Signal
-  // input() 可以接收父元件傳入的資料，並將其轉為 Signal
-  // 提示：symbol = input<SymbolCardView>({ symbol: 'BTC', status: SYMBOL_STATUS.BREAK, price: 0 });
+  // TODO 3-1: 使用 input() 建立 symbol 輸入（型別 SymbolCardView，給予預設值）
   symbol: any;
 
-  // TODO 3-2: 使用 computed() 建立派生狀態
-  // 當 symbol 的 status 不是 TRADING 時，卡片應該顯示為禁用狀態
-  // computed() 內部會自動追蹤 this.symbol() 的變化
-  // 提示：isDisabled = computed(() => this.symbol().status !== SYMBOL_STATUS.TRADING);
+  // TODO 3-2: 使用 computed() 建立 isDisabled，當 status 不是 TRADING 時為 true
   isDisabled: any;
 }

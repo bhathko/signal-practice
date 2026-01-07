@@ -20,23 +20,17 @@ export class LayoutService {
    * - 外部只能「讀取」spinner 狀態，不能直接「寫入」
    */
 
-  // TODO 1-1: 建立一個私有的 Signal 來儲存 spinner 狀態
-  // 提示：使用 signal<boolean>(false) 建立初始值為 false 的 Signal
-  // private _spinner = ???
+  // TODO 1-1: 建立私有 Signal 儲存 spinner 狀態（初始值 false）
   private _spinner: any;
 
-  // TODO 1-2: 建立一個公開的 readonly Signal
-  // 提示：使用 this._spinner.asReadonly() 讓外部只能讀取，不能修改
-  // spinner = ???
+  // TODO 1-2: 將 _spinner 轉為 readonly 供外部讀取
   spinner: any;
 
   showSpinner() {
-    // TODO 1-3: 使用 .set() 方法將 _spinner 設為 true
-    // 提示：this._spinner.set(true)
+    // TODO 1-3: 將 spinner 設為 true
   }
 
   hideSpinner() {
-    // TODO 1-4: 使用 .set() 方法將 _spinner 設為 false
-    // 提示：this._spinner.set(false)
+    // TODO 1-4: 將 spinner 設為 false
   }
 }

@@ -1,24 +1,9 @@
 <mat-card class="mx-2 p-2">
   <div class="filter-bar">
-    <!--
-      TODO 5-3: 使用 [(ngModel)] 與 model() 實現雙向綁定
-      當輸入框內容改變時，symbolText Signal 會自動更新
-      注意：需要在 component imports 中加入 FormsModule
-
-      提示：
-      <input
-        matInput
-        [(ngModel)]="symbolText"
-        (ngModelChange)="resetPaginator()"
-        placeholder="Enter symbol"
-      />
-    -->
+    <!-- TODO 5-3: 使用 [(ngModel)] 綁定 symbolText，並在變化時呼叫 resetPaginator() -->
     <mat-form-field>
       <mat-label>Symbol</mat-label>
-      <input
-        matInput
-        placeholder="Enter symbol"
-      />
+      <input matInput placeholder="Enter symbol" />
     </mat-form-field>
 
     <mat-form-field>
@@ -32,28 +17,12 @@
   </div>
 </mat-card>
 
-<!--
-  TODO 4-9: 使用 @for 迴圈顯示 viewData() 的資料
-  viewData 是一個 Signal，需要加上 () 來取得值
-
-  提示：
-  @for (item of viewData(); track $index) {
-    <app-symbol-card (click)="onSymbolClick(item)" [symbol]="item"></app-symbol-card>
-  }
--->
+<!-- TODO 4-9: 使用 @for 迴圈顯示 viewData 中的每個 item，渲染 app-symbol-card -->
 <div class="card-layout">
-  <!-- 待實作：顯示 symbol cards -->
+  <!-- 待實作 -->
 </div>
 
-<!--
-  TODO 4-10: 使用 Signal 綁定 mat-paginator 的屬性
-  注意所有 Signal 都需要加上 () 來取得值
-
-  提示：
-  [length]="filteredSymbols().length"
-  [pageIndex]="pageConfig().pageIndex"
-  [pageSize]="pageConfig().pageSize"
--->
+<!-- TODO 4-10: 綁定 mat-paginator 的 length、pageIndex、pageSize 到對應的 Signal -->
 <mat-paginator
   [pageSizeOptions]="[5, 10, 25, 100]"
   aria-label="Select page"
